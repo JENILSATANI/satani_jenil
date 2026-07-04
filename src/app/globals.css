@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base configuration (fallback to V3 Apple Minimalist) */
+    --color-primary: 17 24 39;      /* gray-900 */
+    --color-secondary: 75 85 99;    /* gray-600 */
+    --color-background: 250 250 250;/* gray-50 */
+    --color-surface: 255 255 255;   /* white */
+    --color-surface-hover: 243 244 246; /* gray-100 */
+    --color-accent: 17 24 39;       /* gray-900 */
+    --color-shadow: 0 0 0;
+    
+    --font-sans: var(--font-inter);
+    --font-display: var(--font-inter);
+    --font-mono: monospace;
+  }
+
+  .theme-v1 {
+    /* V1: Dark Glassmorphism */
+    --color-primary: 255 255 255;
+    --color-secondary: 156 163 175;
+    --color-background: 17 24 39;
+    --color-surface: 255 255 255; /* Used with opacity for glass */
+    --color-surface-hover: 255 255 255;
+    --color-accent: 99 102 241;
+    --color-shadow: 0 0 0;
+    
+    --font-sans: var(--font-poppins), sans-serif;
+    --font-display: var(--font-poppins), sans-serif;
+  }
+
+  .theme-v2 {
+    /* V2: Cyberpunk Hacker */
+    --color-primary: 34 197 94;     /* neon green */
+    --color-secondary: 168 85 247;  /* purple */
+    --color-background: 0 0 0;      /* pure black */
+    --color-surface: 17 24 39;      /* dark gray */
+    --color-surface-hover: 31 41 55;
+    --color-accent: 236 72 153;     /* neon pink */
+    --color-shadow: 236 72 153;
+    
+    --font-sans: var(--font-space-mono), monospace;
+    --font-display: var(--font-space-mono), monospace;
+  }
+
+  .theme-v3 {
+    /* V3: Light Apple Minimalist */
+    --color-primary: 17 24 39;
+    --color-secondary: 75 85 99;
+    --color-background: 255 255 255;
+    --color-surface: 249 250 251;
+    --color-surface-hover: 243 244 246;
+    --color-accent: 0 0 0;
+    --color-shadow: 0 0 0;
+    
+    --font-sans: var(--font-inter), sans-serif;
+    --font-display: var(--font-inter), sans-serif;
+  }
+
+  .theme-v4 {
+    /* V4: Neumorphism Soft */
+    --color-primary: 55 65 81;
+    --color-secondary: 107 114 128;
+    --color-background: 224 229 236; /* #e0e5ec */
+    --color-surface: 224 229 236;
+    --color-surface-hover: 224 229 236;
+    --color-accent: 49 130 206;
+    --color-shadow: 0 0 0;
+    
+    --font-sans: var(--font-nunito), sans-serif;
+    --font-display: var(--font-nunito), sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-primary antialiased overflow-x-hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+
+    /* Custom Scrollbar */
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply bg-secondary/50 rounded-full;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      @apply bg-secondary/80;
+    }
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-accent;
+  }
+}
+
+@layer utilities {
+  .glass {
+    /* Contextual styling based on theme */
+    @apply bg-surface/5 backdrop-blur-xl border border-surface/10;
+  }
+
+  .glass-card {
+    /* Contextual styling based on theme */
+    @apply bg-surface shadow-apple-lg border border-surface/20 rounded-3xl transition-all duration-300;
+  }
+
+  /* Specific V4 Neumorphism utilities */
+  .theme-v4 .glass {
+    background-color: rgb(var(--color-background));
+    border: none;
+    box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+    backdrop-filter: none;
+  }
+
+  .theme-v4 .glass-card {
+    background-color: rgb(var(--color-background));
+    border: none;
+    box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-secondary;
+  }
+}
